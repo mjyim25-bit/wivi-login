@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>위비 · 메타 로그인</title>
+<style>body{font-family:system-ui,'Malgun Gothic',sans-serif;text-align:center;padding:60px 20px;color:#1f2937}a{color:#2447e8}</style>
+</head><body>
+<h2>위비로 돌아가는 중…</h2>
+<p id="m">잠시만 기다려 주세요.</p>
+<script>
+// 위비 메타 로그인 중계 페이지 (v0.9.68)
+// 메타가 HTTPS 리디렉션만 허용해서, 이 페이지를 HTTPS 주소에 올려 두고 메타 앱의 '유효한 OAuth 리디렉션 URI'에 이 주소를 넣는다.
+// 메타가 이 페이지로 code를 보내면, 그대로 이 PC에서 기다리는 위비(http://localhost:33418/callback)로 넘긴다.
+// 이 페이지는 code를 저장하거나 다른 곳으로 보내지 않는다. (PKCE라서 code만으로는 토큰을 받을 수 없음)
+(function () {
+  var q = location.search || '';
+  if (!/[?&](code|error)=/.test(q)) { document.getElementById('m').textContent = '로그인 정보가 없어요. 위비에서 다시 로그인해 주세요.'; return; }
+  var target = 'http://localhost:33418/callback' + q;
+  history.replaceState(null, '', location.pathname);
+  document.getElementById('m').innerHTML = '자동으로 넘어가지 않으면 <a id="go">여기를 눌러 주세요</a>. (위비가 켜져 있어야 해요)';
+  document.getElementById('go').href = target;
+  location.replace(target);
+})();
+</script>
+</body></html>
